@@ -8,4 +8,33 @@ There is currently no officially supported process for passing environment varia
  const arrayOfArguments = wholestring.split(' ');
  var argument = arrayOfArguments[i]; // where i is the index of your argument in the array
  ```
+Here is a simple example of passing in a port number using the runtimejs/example-web-server.
+The command...
+```
+runtime run --append 9000 initrd
+```
+
+...and the corresponding server code...
+```
+ 'use strict';
+
+const runtime = require('runtimejs');
+const eshttp = require('eshttp');
+
+const commandLineArgs = __SYSCALL.getCommandLine();
+const arrayOfArguments = commandLineArgs.split(' ');
+
+const server = new eshttp.HttpServer();
+const response = new eshttp.HttpResponse(200, { 'server': 'runtimejs' }, 'Hello World!');
+
+var port = parseInt(arrayOfArguments[1]);
+
+server.onrequest = request => {
+  request.respondWith(response);
+};
+
+server.listen(port);
+console.log(`listening to port: ${port}`);
+```
+
 
