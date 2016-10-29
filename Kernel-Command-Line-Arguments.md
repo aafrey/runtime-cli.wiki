@@ -2,7 +2,7 @@ There is currently no officially supported process for passing environment varia
  ```
  runtime run --append <your env args> initrd
  ```
- To access this variable in your code user the following:
+ To access this variable in your code, use the following:
  ```
  const wholeString = __SYSCALL.getCommandLine();
  const arrayOfArguments = wholestring.split(' ');
