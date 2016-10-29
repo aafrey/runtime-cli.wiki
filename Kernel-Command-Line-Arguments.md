@@ -27,6 +27,7 @@ const arrayOfArguments = commandLineArgs.split(' ');
 const server = new eshttp.HttpServer();
 const response = new eshttp.HttpResponse(200, { 'server': 'runtimejs' }, 'Hello World!');
 
+// Kernel Command Line arguments are passed in as strings, so if you need an int, you need to parseInt()
 var port = parseInt(arrayOfArguments[1]);
 
 server.onrequest = request => {
