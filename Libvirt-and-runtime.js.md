@@ -92,6 +92,13 @@ To shutdown and remove a VM jsut issue the destroy command followed by the name 
 To return a list of all running VM's us the `ps` command
 `runtime ps`
 
+####Notes
+If you need to grab the IP of your new guest you may use Virsh which is packaged with libvirt. Depending on the version it can be as simple as the following:
+`# virsh domifaddr happyVM`
+
+If `domifaddr` is not available use:
+`# virsh domiflist happyVM` to obtain the MAC address and then
+`# apr -e` which will print IP next to MAC
 
 
 
