@@ -65,6 +65,8 @@ You will also need to define a libvirt "domain" using xml. Below is a sample
 ```
 
 You can find more info about libvirt domain xml here: [libvirt](https://libvirt.org/formatdomain.html)
+####Deploying your runtimejs unikernel
+It's important to note that while the kernel and initrd files need to be on the remote machine, the XML domain config does not and can live on you local machine.
 
 Before beginning you will need to add a connection URI to an environmental variable name `RUNTIME_REMOTE`
 On local Linux machine...
