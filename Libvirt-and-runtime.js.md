@@ -7,7 +7,7 @@ There are currently three libvirt specific commands giving you the option to boo
 
 to get started you need to have the following dependencies on your host machine:
 ```
-aafrey/runtime-cli:libvirt
+https://github.com/aafrey/runtime-cli   (use the libvirt branch)
 libvirt
 QEMU
 ```
